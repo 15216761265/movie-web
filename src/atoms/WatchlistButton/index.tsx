@@ -9,16 +9,16 @@ interface WatchlistButtonProps {
 }
 
 const WatchlistButton: React.FC<WatchlistButtonProps> = ({ movie }) => {
-  const { isInWatchlist, addToWatchlist, removeFromWatchlist } = useWatchlistModel();
+  const { isInWatchlist, addMovie, removeMovie } = useWatchlistModel();
   const inWatchlist = isInWatchlist(movie.id);
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigation when clicking the button on a card
     e.stopPropagation();
     if (inWatchlist) {
-      removeFromWatchlist(movie.id);
+      removeMovie(movie.id);
     } else {
-      addToWatchlist(movie);
+      addMovie(movie);
     }
   };
 
